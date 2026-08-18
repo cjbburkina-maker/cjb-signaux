@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CJB - Signaux Participants</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .signals {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .participant {
+      width: 75px;
+      height: 150px;
+      background: rgba(0, 0, 0, 0.85);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .number {
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .signal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #777;
+      border: 4px solid white;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    .status {
+      color: white;
+      font-size: 10px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .connected .signal {
+      background: #00c853;
+      box-shadow: 0 0 18px #00c853;
+    }
+
+    .waiting .signal {
+      background: #ffd600;
+      box-shadow: 0 0 18px #ffd600;
+    }
+
+    .disconnected .signal {
+      background: #d50000;
+      box-shadow: 0 0 18px #d50000;
+    }
+
+    .finished .signal {
+      background: #2196f3;
+      box-shadow: 0 0 18px #2196f3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signals" id="signals"></div>
+
+  <script>
+
+    const nombreParticipants = 19;
+
+    const signalsContainer =
+      document.getElementById("signals");
+
+    function creerParticipants() {
+
+      signalsContainer.innerHTML = "";
+
+      for (let i = 1; i <= nombreParticipants; i++) {
+
+        const participant =
+          document.createElement("div");
+
+        participant.className =
+          "participant disconnected";
+
+        participant.id =
+          "participant-" + i;
+
+        participant.innerHTML = `
+          <div class="number">
+            P${String(i).padStart(2, "0")}
+          </div>
+
+          <div class="signal"></div>
+
+          <div class="status">
+            Déconnecté
+          </div>
+        `;
+
+        signalsContainer.appendChild(participant);
+      }
+    }
+
+    function changerEtat(numero, etat) {
+
+      const participant =
+        document.getElementById(
+          "participant-" + numero
+        );
+
+      if (!participant) return;
+
+      participant.classList.remove(
+        "connected",
+        "waiting",
+        "disconnected",
+        "finished"
+      );
+
+      participant.classList.add(etat);
+
+      const texte =
+        participant.querySelector(".status");
+
+      if (etat === "connected") {
+        texte.textContent = "Connecté";
+      }
+
+      else if (etat === "waiting") {
+        texte.textContent = "En attente";
+      }
+
+      else if (etat === "finished") {
+        texte.textContent = "Terminé";
+      }
+
+      else {
+        texte.textContent = "Déconnecté";
+      }
+    }
+
+    creerParticipants();
+
+    /*
+      TEST TEMPORAIRE
+      Nous connecterons ensuite ces états
+      automatiquement à Bubble/CJB.
+    */
+
+    changerEtat(1, "connected");
+    changerEtat(2, "waiting");
+    changerEtat(3, "connected");
+    changerEtat(4, "finished");
+    changerEtat(5, "disconnected");
+
+  </script>
+
+</body>
+</html>
